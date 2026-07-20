@@ -45,4 +45,14 @@ class MainPage(BasePage):
 
     def is_fillings_section_visible(self):
         return self.is_element_visible(MainPageLocators.FILLINGS_SECTION_TITLE)
+
+    def is_buns_tab_active(self):
+        return self.is_element_visible(MainPageLocators.ACTIVE_BUNS_TAB)
+
+    def is_sauces_tab_active(self):
+        return self.is_element_visible(MainPageLocators.ACTIVE_SAUCES_TAB)
+
+    def is_fillings_tab_active(self):
+        return self.is_element_visible(MainPageLocators.ACTIVE_FILLINGS_TAB)
+    
     
