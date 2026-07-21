@@ -37,6 +37,10 @@ class MainPage(BasePage):
     def wait_for_fillings_section(self):
         self.wait_visibility_of_element(MainPageLocators.FILLINGS_SECTION_TITLE)
 
+    def is_main_page_opened(self):
+        self.wait_visibility_of_element(MainPageLocators.MAKE_ORDER_BUTTON)
+        return self.is_element_visible(MainPageLocators.MAKE_ORDER_BUTTON)
+
     def is_buns_section_visible(self):
         return self.is_element_visible(MainPageLocators.BUNS_SECTION_TITLE)
 
