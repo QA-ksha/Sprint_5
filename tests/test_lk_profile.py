@@ -1,33 +1,22 @@
 from pages.main_page import MainPage
 from pages.login_page import LoginPage
 from pages.profile_page import ProfilePage
-from data.data import Person
 
 
 class TestPersonalAccount:
 
-    def login_user(self, driver):
-        main_page = MainPage(driver)
-        login_page = LoginPage(driver)
+    def test_open_personal_account(self, login_user):
+        main_page = MainPage(login_user)
+        profile_page = ProfilePage(login_user)
 
-        main_page.open_main_page()
-        main_page.click_login_account_button()
-        login_page.login(Person.EMAIL, Person.PASSWORD)
-
-    def test_open_personal_account(self, driver):
-        main_page = MainPage(driver)
-        profile_page = ProfilePage(driver)
-
-        self.login_user(driver)
         main_page.click_personal_account_button()
 
         assert profile_page.is_profile_page_opened()
 
-    def test_go_to_constructor_from_personal_account(self, driver):
-        main_page = MainPage(driver)
-        profile_page = ProfilePage(driver)
+    def test_go_to_constructor_from_personal_account(self, login_user):
+        main_page = MainPage(login_user)
+        profile_page = ProfilePage(login_user)
 
-        self.login_user(driver)
         main_page.click_personal_account_button()
         profile_page.wait_for_profile_page_opened()
 
@@ -35,11 +24,10 @@ class TestPersonalAccount:
 
         assert main_page.is_buns_section_visible()
 
-    def test_go_to_constructor_by_logo(self, driver):
-        main_page = MainPage(driver)
-        profile_page = ProfilePage(driver)
+    def test_go_to_constructor_by_logo(self, login_user):
+        main_page = MainPage(login_user)
+        profile_page = ProfilePage(login_user)
 
-        self.login_user(driver)
         main_page.click_personal_account_button()
         profile_page.wait_for_profile_page_opened()
 
@@ -47,12 +35,11 @@ class TestPersonalAccount:
 
         assert main_page.is_buns_section_visible()
 
-    def test_logout_from_personal_account(self, driver):
-        main_page = MainPage(driver)
-        profile_page = ProfilePage(driver)
-        login_page = LoginPage(driver)
+    def test_logout_from_personal_account(self, login_user):
+        main_page = MainPage(login_user)
+        profile_page = ProfilePage(login_user)
+        login_page = LoginPage(login_user)
 
-        self.login_user(driver)
         main_page.click_personal_account_button()
         profile_page.wait_for_profile_page_opened()
 
